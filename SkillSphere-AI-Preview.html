@@ -180,11 +180,12 @@
         </div>
         <div class="tabs" id="portalTabs">
           <button class="tab-btn active" data-view="landing">Overview</button>
-          <button class="tab-btn ai-tab" data-view="ai-studio">✨ AI Studio (Live Tools)</button>
-          <button class="tab-btn" data-view="student">Student Portal</button>
-          <button class="tab-btn" data-view="trainer">Trainer Portal</button>
-          <button class="tab-btn" data-view="recruiter">Recruiter Portal</button>
-          <button class="tab-btn" data-view="admin">Admin Portal</button>
+          <button class="tab-btn ai-tab" data-view="ai-studio">✨ AI Studio</button>
+          <button class="tab-btn" data-view="learning">📚 Courses & Roadmaps</button>
+          <button class="tab-btn" data-view="student">Student</button>
+          <button class="tab-btn" data-view="trainer">Trainer</button>
+          <button class="tab-btn" data-view="recruiter">Recruiter</button>
+          <button class="tab-btn" data-view="admin">Admin</button>
         </div>
       </div>
     </header>
@@ -340,6 +341,26 @@
         </div>
       </section>
 
+      <!-- Interactive Courses & Roadmaps -->
+      <section id="view-learning" class="hidden">
+        <div class="portal-header">
+          <div>
+            <span class="pill">Modules 5 & 6 • Learning System</span>
+            <h2 style="font-size:28px;font-weight:800;">Interactive <span class="neon-text">Courses & Roadmaps</span></h2>
+            <p style="color:var(--muted);font-size:14px;margin-top:6px;">
+              Enroll in courses, check off video lessons, and track your learning roadmap progress directly in preview mode.
+            </p>
+          </div>
+          <button class="btn-secondary" onclick="switchView('landing')">← Back to Overview</button>
+        </div>
+
+        <h3 class="section-title" style="font-size:20px;">Video Courses</h3>
+        <div class="grid-2" id="previewCoursesGrid"></div>
+
+        <h3 class="section-title" style="font-size:20px;">Personalized Learning Roadmaps</h3>
+        <div class="grid-2" id="previewRoadmapsGrid"></div>
+      </section>
+
       <!-- Role Portals -->
       <section id="view-portal" class="hidden">
         <div class="portal-header">
@@ -408,15 +429,20 @@
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
         const landing = document.getElementById("view-landing");
         const aiStudio = document.getElementById("view-ai-studio");
+        const learning = document.getElementById("view-learning");
         const portal = document.getElementById("view-portal");
         landing.classList.add("hidden");
         aiStudio.classList.add("hidden");
+        learning.classList.add("hidden");
         portal.classList.add("hidden");
 
         if (view === "landing") {
           landing.classList.remove("hidden");
         } else if (view === "ai-studio") {
           aiStudio.classList.remove("hidden");
+        } else if (view === "learning") {
+          learning.classList.remove("hidden");
+          renderLearningPreview();
         } else {
           portal.classList.remove("hidden");
           const info = PORTAL_INFO[view];
@@ -595,6 +621,113 @@
         log.innerHTML += `<div class="msg-ai"></div>`;
         log.lastElementChild.textContent = reply;
         log.scrollTop = log.scrollHeight;
+      }
+
+      const PREVIEW_COURSES = [
+        {
+          id: "c1",
+          title: "Full-Stack MERN + TypeScript Mastery",
+          cat: "Web Development",
+          enrolled: true,
+          lessons: [
+            { id: "l1", title: "TypeScript Architecture & Setup", done: true },
+            { id: "l2", title: "Express REST APIs with Zod & JWT", done: false },
+            { id: "l3", title: "MongoDB Schema Design & Aggregation", done: false }
+          ]
+        },
+        {
+          id: "c2",
+          title: "Python & FastAPI for AI Microservices",
+          cat: "AI & ML",
+          enrolled: false,
+          lessons: [
+            { id: "p1", title: "FastAPI Routers & Pydantic Models", done: false },
+            { id: "p2", title: "Integrating Gemini / LLM Pipelines", done: false }
+          ]
+        }
+      ];
+
+      const PREVIEW_ROADMAPS = [
+        {
+          slug: "mern",
+          title: "MERN Stack + TypeScript Roadmap",
+          steps: [
+            { id: "r1", title: "HTML, CSS & Tailwind UI", done: true },
+            { id: "r2", title: "React + TypeScript + Redux", done: true },
+            { id: "r3", title: "Express + MongoDB + JWT", done: false },
+            { id: "r4", title: "Docker & Production Deploy", done: false }
+          ]
+        },
+        {
+          slug: "ai",
+          title: "AI / ML & FastAPI Roadmap",
+          steps: [
+            { id: "a1", title: "Python, NumPy & Pandas", done: true },
+            { id: "a2", title: "Scikit-Learn & ML Fundamentals", done: false },
+            { id: "a3", title: "FastAPI & LLM Integrations", done: false }
+          ]
+        }
+      ];
+
+      function togglePreviewEnroll(cid) {
+        const c = PREVIEW_COURSES.find(x => x.id === cid);
+        if (c) { c.enrolled = !c.enrolled; renderLearningPreview(); }
+      }
+
+      function togglePreviewLesson(cid, lid) {
+        const c = PREVIEW_COURSES.find(x => x.id === cid);
+        const l = c && c.lessons.find(x => x.id === lid);
+        if (l) { l.done = !l.done; renderLearningPreview(); }
+      }
+
+      function togglePreviewRoadmapStep(slug, sid) {
+        const rm = PREVIEW_ROADMAPS.find(x => x.slug === slug);
+        const s = rm && rm.steps.find(x => x.id === sid);
+        if (s) { s.done = !s.done; renderLearningPreview(); }
+      }
+
+      function renderLearningPreview() {
+        document.getElementById("previewCoursesGrid").innerHTML = PREVIEW_COURSES.map(c => {
+          const done = c.lessons.filter(l => l.done).length;
+          const pct = Math.round((done / c.lessons.length) * 100);
+          return `
+            <div class="card">
+              <div class="badge-row">
+                <span class="mod-num">${c.cat}</span>
+                <span class="mod-cat">${pct}% Complete</span>
+              </div>
+              <div class="mod-title">${c.title}</div>
+              <div style="margin:12px 0;">
+                ${c.enrolled ? c.lessons.map(l => `
+                  <button onclick="togglePreviewLesson('${c.id}','${l.id}')" style="display:flex;justify-content:space-between;width:100%;margin-top:8px;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:#06091a;color:#e2e8f0;cursor:pointer;font-size:12px;">
+                    <span>${l.done ? "✅" : "⬜"} ${l.title}</span>
+                  </button>
+                `).join("") : `<button class="btn-primary" onclick="togglePreviewEnroll('${c.id}')">Enroll in Course</button>`}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("previewRoadmapsGrid").innerHTML = PREVIEW_ROADMAPS.map(rm => {
+          const done = rm.steps.filter(s => s.done).length;
+          const pct = Math.round((done / rm.steps.length) * 100);
+          return `
+            <div class="card">
+              <div class="badge-row">
+                <span class="mod-num">Roadmap</span>
+                <span class="mod-cat">${done}/${rm.steps.length} (${pct}%)</span>
+              </div>
+              <div class="mod-title">${rm.title}</div>
+              <div style="margin-top:10px;">
+                ${rm.steps.map(s => `
+                  <button onclick="togglePreviewRoadmapStep('${rm.slug}','${s.id}')" style="display:flex;width:100%;margin-top:8px;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:#06091a;color:#e2e8f0;cursor:pointer;font-size:12px;text-align:left;">
+                    <span>${s.done ? "✅" : "⬜"} ${s.title}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
       }
     </script>
   </body>
