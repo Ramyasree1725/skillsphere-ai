@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0"
 
-echo === SkillSphere AI - Commit & Push Phase 2 Real Features ===
+echo === SkillSphere AI - Commit and Push Phase 2 Real Features ===
 
 git add docs/120_COMMIT_PLAN.md
 git commit -m "docs: add 120-branch and 120-commit roadmap"
