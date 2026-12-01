@@ -1,0 +1,14 @@
+{
+  "info": {
+    "name": "SkillSphere AI API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Health Check", "request": { "method": "GET", "url": "http://localhost:5000/api/health" } },
+    { "name": "Register", "request": { "method": "POST", "url": "http://localhost:5000/api/auth/register" } },
+    { "name": "Login", "request": { "method": "POST", "url": "http://localhost:5000/api/auth/login" } },
+    { "name": "Courses", "request": { "method": "GET", "url": "http://localhost:5000/api/courses" } },
+    { "name": "AI Career Guide", "request": { "method": "POST", "url": "http://localhost:5000/api/ai/career-guide" } },
+    { "name": "Jobs", "request": { "method": "GET", "url": "http://localhost:5000/api/jobs" } }
+  ]
+}
