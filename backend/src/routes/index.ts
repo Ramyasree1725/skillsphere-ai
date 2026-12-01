@@ -1,30 +1,27 @@
 import axios from "axios";
 import { Router } from "express";
 import { env } from "../config/env.js";
-import { BACKEND_MODULES, BackendModuleSpec } from "../modules/moduleRegistry.js";
+import { BACKEND_MODULES } from "../modules/moduleRegistry.js";
+import { adminRouter } from "./adminRoutes.js";
 import { aiRouter } from "./aiRoutes.js";
+import { analyticsRouter } from "./analyticsRoutes.js";
+import { assessmentRouter } from "./assessmentRoutes.js";
 import { authRouter } from "./authRoutes.js";
+import { certificateRouter } from "./certificateRoutes.js";
+import { codingRouter } from "./codingRoutes.js";
+import { communityRouter } from "./communityRoutes.js";
 import { courseRouter } from "./courseRoutes.js";
 import { dashboardRouter } from "./dashboardRoutes.js";
+import { internshipRouter } from "./internshipRoutes.js";
+import { interviewRouter } from "./interviewRoutes.js";
+import { jobRouter } from "./jobRoutes.js";
+import { notificationRouter } from "./notificationRoutes.js";
+import { portfolioRouter } from "./portfolioRoutes.js";
+import { projectRouter } from "./projectRoutes.js";
+import { quizRouter } from "./quizRoutes.js";
+import { resumeRouter } from "./resumeRoutes.js";
 import { roadmapRouter } from "./roadmapRoutes.js";
 import { userRouter } from "./userRoutes.js";
-
-function createModuleFoundationRouter(spec: BackendModuleSpec): Router {
-  const router = Router();
-
-  router.get("/", (_req, res) => {
-    res.json({
-      success: true,
-      moduleId: spec.id,
-      module: spec.name,
-      phase: spec.phase,
-      summary: spec.summary,
-      status: "foundation_ready",
-    });
-  });
-
-  return router;
-}
 
 export const apiRouter = Router();
 
@@ -62,10 +59,20 @@ apiRouter.get("/modules", (_req, res) => {
 apiRouter.use("/auth", authRouter);
 apiRouter.use("/users", userRouter);
 apiRouter.use("/dashboard", dashboardRouter);
-apiRouter.use("/courses", courseRouter);
-apiRouter.use("/roadmaps", roadmapRouter);
 apiRouter.use("/ai", aiRouter);
-
-for (const mod of BACKEND_MODULES) {
-  apiRouter.use(mod.mountPath, createModuleFoundationRouter(mod));
-}
+apiRouter.use("/assessments", assessmentRouter);
+apiRouter.use("/roadmaps", roadmapRouter);
+apiRouter.use("/courses", courseRouter);
+apiRouter.use("/coding", codingRouter);
+apiRouter.use("/projects", projectRouter);
+apiRouter.use("/resumes", resumeRouter);
+apiRouter.use("/portfolios", portfolioRouter);
+apiRouter.use("/interviews", interviewRouter);
+apiRouter.use("/quizzes", quizRouter);
+apiRouter.use("/analytics", analyticsRouter);
+apiRouter.use("/certificates", certificateRouter);
+apiRouter.use("/jobs", jobRouter);
+apiRouter.use("/internships", internshipRouter);
+apiRouter.use("/community", communityRouter);
+apiRouter.use("/notifications", notificationRouter);
+apiRouter.use("/admin", adminRouter);
