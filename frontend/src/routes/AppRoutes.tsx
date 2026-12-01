@@ -9,9 +9,11 @@ import { AiCareerGuidePage } from "@/pages/student/AiCareerGuidePage";
 import { AiCodeReviewPage } from "@/pages/student/AiCodeReviewPage";
 import { AiInterviewPage } from "@/pages/student/AiInterviewPage";
 import { AiResumePage } from "@/pages/student/AiResumePage";
+import { RoleDashboardPage } from "@/pages/dashboards/RoleDashboardPage";
 import { SKILLSPHERE_MODULES } from "@/modules/moduleRegistry";
 
 const CUSTOM_STUDENT_PAGES: Record<string, JSX.Element> = {
+  "/student/dashboard": <RoleDashboardPage role="student" />,
   "/student/career-guide": <AiCareerGuidePage />,
   "/student/code-review": <AiCodeReviewPage />,
   "/student/interviews": <AiInterviewPage />,
@@ -58,14 +60,7 @@ export function AppRoutes() {
         <Route index element={<Navigate to="/trainer/dashboard" replace />} />
         <Route
           path="dashboard"
-          element={
-            <ModulePlaceholderPage
-              title="Trainer Dashboard"
-              description="Manage courses, video lessons, student submissions, and cohort progress."
-              apiEndpoint="/api/courses"
-              phase={3}
-            />
-          }
+          element={<RoleDashboardPage role="trainer" />}
         />
         <Route
           path="courses"
@@ -122,15 +117,7 @@ export function AppRoutes() {
         <Route index element={<Navigate to="/recruiter/dashboard" replace />} />
         <Route
           path="dashboard"
-          element={
-            <ModulePlaceholderPage
-              title="Recruiter Dashboard"
-              description="Create job & internship postings and review top matching candidates."
-              moduleNumber={16}
-              apiEndpoint="/api/jobs"
-              phase={7}
-            />
-          }
+          element={<RoleDashboardPage role="recruiter" />}
         />
         <Route
           path="jobs/new"
@@ -187,15 +174,7 @@ export function AppRoutes() {
         <Route index element={<Navigate to="/admin/dashboard" replace />} />
         <Route
           path="dashboard"
-          element={
-            <ModulePlaceholderPage
-              title="Admin Panel"
-              description="Manage users, trainers, courses, jobs, certificates, moderation, and audit logs."
-              moduleNumber={20}
-              apiEndpoint="/api/admin"
-              phase={9}
-            />
-          }
+          element={<RoleDashboardPage role="admin" />}
         />
         <Route
           path="users"
