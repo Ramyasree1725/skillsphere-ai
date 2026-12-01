@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillSphere AI — Instant Interactive Preview + AI Studio</title>
+    <style>
+      :root {
+        --bg: #06091a;
+        --surface: #0d1229;
+        --surface-2: #14193a;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --blue: #3b82f6;
+        --violet: #8b5cf6;
+        --cyan: #22d3ee;
+        --emerald: #10b981;
+        --amber: #f59e0b;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        background-image:
+          radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.16), transparent 38%),
+          radial-gradient(circle at 85% 10%, rgba(59, 130, 246, 0.16), transparent 36%);
+        color: var(--text);
+        min-height: 100vh;
+        line-height: 1.5;
+      }
+      a { color: inherit; text-decoration: none; }
+      .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+      header {
+        position: sticky; top: 0; z-index: 20;
+        border-bottom: 1px solid var(--border);
+        background: rgba(6, 9, 26, 0.88);
+        backdrop-filter: blur(14px);
+      }
+      .nav-inner {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 14px 20px; max-width: 1200px; margin: 0 auto; gap: 16px; flex-wrap: wrap;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+      .logo-box {
+        width: 34px; height: 34px; border-radius: 10px;
+        background: linear-gradient(135deg, var(--blue), var(--violet));
+        display: grid; place-items: center; font-size: 16px;
+        box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+      }
+      .neon-text {
+        background: linear-gradient(90deg, #60a5fa, #a78bfa, #67e8f9);
+        -webkit-background-clip: text; color: transparent;
+      }
+      .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+      .tab-btn {
+        border: 1px solid var(--border); background: rgba(255,255,255,0.03);
+        color: var(--muted); padding: 7px 14px; border-radius: 10px;
+        font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;
+      }
+      .tab-btn:hover { color: #fff; border-color: rgba(139, 92, 246, 0.45); }
+      .tab-btn.active {
+        background: linear-gradient(90deg, rgba(59,130,246,0.28), rgba(139,92,246,0.32));
+        color: #fff; border-color: rgba(139, 92, 246, 0.6);
+      }
+      .tab-btn.ai-tab {
+        border-color: rgba(34, 211, 238, 0.35);
+        color: #67e8f9;
+      }
+      .hero { padding: 52px 0 32px; text-align: center; }
+      .pill {
+        display: inline-block; padding: 6px 14px; border-radius: 999px;
+        border: 1px solid rgba(139, 92, 246, 0.35);
+        background: rgba(139, 92, 246, 0.14); color: #c4b5fd;
+        font-size: 12px; font-weight: 600; margin-bottom: 16px;
+      }
+      h1 { font-size: clamp(30px, 5vw, 52px); font-weight: 800; letter-spacing: -0.02em; }
+      .subtitle {
+        max-width: 720px; margin: 14px auto 0; color: var(--muted); font-size: 16px;
+      }
+      .cta-row { display: flex; justify-content: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+      .btn-primary {
+        background: linear-gradient(90deg, var(--blue), var(--violet));
+        color: #fff; border: none; padding: 11px 20px; border-radius: 12px;
+        font-weight: 600; font-size: 14px; cursor: pointer;
+        box-shadow: 0 0 24px rgba(139, 92, 246, 0.35);
+      }
+      .btn-primary:hover { filter: brightness(1.1); }
+      .btn-secondary {
+        background: rgba(255,255,255,0.05); color: #fff;
+        border: 1px solid var(--border); padding: 11px 20px; border-radius: 12px;
+        font-weight: 600; font-size: 14px; cursor: pointer;
+      }
+      .stats {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 16px; margin: 32px 0;
+      }
+      .card {
+        background: rgba(13, 18, 41, 0.85); border: 1px solid var(--border);
+        border-radius: 18px; padding: 20px; transition: 0.2s;
+      }
+      .card:hover {
+        border-color: rgba(139, 92, 246, 0.45);
+        box-shadow: 0 0 24px rgba(139, 92, 246, 0.16);
+      }
+      .stat-val { font-size: 26px; font-weight: 800; color: #fff; }
+      .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+      .section-title { font-size: 24px; font-weight: 700; margin: 32px 0 8px; }
+      .section-sub { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+      .grid-4 {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 16px; margin-bottom: 40px;
+      }
+      .grid-2 {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 20px; margin-top: 20px;
+      }
+      .badge-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+      .mod-num { font-size: 12px; font-weight: 700; color: #60a5fa; }
+      .mod-cat {
+        font-size: 11px; padding: 3px 9px; border-radius: 999px;
+        border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: #cbd5e1;
+      }
+      .mod-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+      .mod-desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+      .mod-api { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #64748b; }
+      .hidden { display: none; }
+      .portal-header {
+        margin-top: 28px; padding: 22px; border-radius: 20px;
+        background: linear-gradient(135deg, rgba(59,130,246,0.14), rgba(139,92,246,0.16));
+        border: 1px solid rgba(139,92,246,0.3);
+        display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      }
+      label { display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin: 12px 0 6px; }
+      input, select, textarea {
+        width: 100%; border-radius: 12px; border: 1px solid var(--border);
+        background: #06091a; color: #f8fafc; padding: 10px 12px; font-size: 13px;
+        font-family: inherit; outline: none;
+      }
+      textarea { min-height: 110px; resize: vertical; }
+      input:focus, select:focus, textarea:focus { border-color: var(--violet); }
+      .output-box {
+        margin-top: 14px; padding: 14px; border-radius: 12px;
+        background: rgba(6, 9, 26, 0.9); border: 1px solid rgba(59, 130, 246, 0.28);
+        font-size: 13px; color: #e2e8f0; white-space: pre-wrap;
+      }
+      .chip {
+        display: inline-block; padding: 4px 10px; margin: 4px 6px 0 0; border-radius: 999px;
+        font-size: 12px; font-weight: 600;
+      }
+      .chip-ok { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+      .chip-gap { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+      .chat-log {
+        height: 220px; overflow-y: auto; padding: 12px; border-radius: 12px;
+        background: #06091a; border: 1px solid var(--border); margin-bottom: 10px;
+        display: flex; flex-direction: column; gap: 10px;
+      }
+      .msg-user {
+        align-self: flex-end; max-width: 82%; padding: 9px 12px; border-radius: 12px;
+        background: linear-gradient(90deg, rgba(59,130,246,0.35), rgba(139,92,246,0.35));
+        font-size: 13px;
+      }
+      .msg-ai {
+        align-self: flex-start; max-width: 88%; padding: 9px 12px; border-radius: 12px;
+        background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+        font-size: 13px; color: #e2e8f0; white-space: pre-wrap;
+      }
+      footer {
+        border-top: 1px solid var(--border); padding: 28px 20px;
+        text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="logo-box">✦</div>
+          <span>SkillSphere <span class="neon-text">AI</span></span>
+        </div>
+        <div class="tabs" id="portalTabs">
+          <button class="tab-btn active" data-view="landing">Overview</button>
+          <button class="tab-btn ai-tab" data-view="ai-studio">✨ AI Studio (Live Tools)</button>
+          <button class="tab-btn" data-view="student">Student Portal</button>
+          <button class="tab-btn" data-view="trainer">Trainer Portal</button>
+          <button class="tab-btn" data-view="recruiter">Recruiter Portal</button>
+          <button class="tab-btn" data-view="admin">Admin Portal</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Overview -->
+      <section id="view-landing">
+        <div class="hero">
+          <span class="pill">MERN + TypeScript + Python FastAPI • Dark Neon + Live AI Tools</span>
+          <h1>Learn Skills. Build Projects. <span class="neon-text">Shape Your Future.</span></h1>
+          <p class="subtitle">
+            Complete AI-powered Learning, Skill Development & Career Management Ecosystem uniting Students, Trainers, Recruiters, and Administrators across 20 modules.
+          </p>
+          <div class="cta-row">
+            <button class="btn-primary" onclick="switchView('ai-studio')">✨ Try AI Features Now</button>
+            <button class="btn-secondary" onclick="switchView('student')">Open Student Portal</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="card"><div class="stat-val">20 Modules</div><div class="stat-lbl">End-to-end learning & career suite</div></div>
+          <div class="card"><div class="stat-val">5 Live AI Tools</div><div class="stat-lbl">Career, Code Review, Interview, Resume, Chat</div></div>
+          <div class="card"><div class="stat-val">4 Portals</div><div class="stat-lbl">Student, Trainer, Recruiter, Admin</div></div>
+          <div class="card"><div class="stat-val">Optional Gemini</div><div class="stat-lbl">Works offline + optional live Gemini API key</div></div>
+        </div>
+
+        <h2 class="section-title">All 20 Major Modules</h2>
+        <p class="section-sub">Scaffolded across React + TypeScript, Express + TypeScript, and Python FastAPI.</p>
+        <div class="grid-4" id="allModulesGrid"></div>
+      </section>
+
+      <!-- AI Studio -->
+      <section id="view-ai-studio" class="hidden">
+        <div class="portal-header">
+          <div>
+            <span class="pill">Interactive AI Studio</span>
+            <h2 style="font-size:28px;font-weight:800;">SkillSphere <span class="neon-text">AI Engines</span></h2>
+            <p style="color:var(--muted);font-size:14px;margin-top:6px;">
+              Works immediately with the built-in Smart AI Engine. Optionally paste a Gemini API key below for live generative responses.
+            </p>
+          </div>
+          <div style="min-width:280px;flex:1;max-width:380px;">
+            <label style="margin-top:0;">Optional Gemini API Key (stays in your browser)</label>
+            <input type="password" id="geminiKeyInput" placeholder="AIza... (leave empty for free built-in AI)" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Tool 1: AI Career Guide & Skill Gap -->
+          <div class="card">
+            <div class="badge-row">
+              <span class="mod-num">Module 3 & 5</span>
+              <span class="mod-cat">AI Career Guide</span>
+            </div>
+            <div class="mod-title">🎯 AI Career & Skill Gap Analyzer</div>
+            <label>Target Career Role</label>
+            <select id="careerRole">
+              <option value="MERN Stack Developer">MERN Stack Developer</option>
+              <option value="AI / ML Engineer">AI / ML Engineer</option>
+              <option value="Data Scientist">Data Scientist</option>
+              <option value="Java Full Stack Developer">Java Full Stack Developer</option>
+            </select>
+            <label>Your Current Skills (comma-separated)</label>
+            <input id="careerSkills" value="HTML, CSS, JavaScript, React" />
+            <div style="margin-top:14px;">
+              <button class="btn-primary" onclick="runCareerGuide()">Analyze Skill Gap</button>
+            </div>
+            <div id="careerOutput" class="output-box hidden"></div>
+          </div>
+
+          <!-- Tool 2: AI Code Reviewer -->
+          <div class="card">
+            <div class="badge-row">
+              <span class="mod-num">Module 8</span>
+              <span class="mod-cat">AI Code Review</span>
+            </div>
+            <div class="mod-title">🧠 AI Code Reviewer</div>
+            <label>Language</label>
+            <select id="codeLang">
+              <option value="JavaScript">JavaScript / TypeScript</option>
+              <option value="Python">Python</option>
+              <option value="Java">Java</option>
+              <option value="C">C</option>
+            </select>
+            <label>Paste Code Snippet</label>
+            <textarea id="codeInput">function findDuplicates(arr) {
+  // TODO: optimize
+  for (let i = 0; i < arr.length; i++) {
+    for (let j = i + 1; j < arr.length; j++) {
+      if (arr[i] === arr[j]) console.log(arr[i]);
+    }
+  }
+}</textarea>
+            <div style="margin-top:14px;">
+              <button class="btn-primary" onclick="runCodeReview()">Review Code</button>
+            </div>
+            <div id="codeOutput" class="output-box hidden"></div>
+          </div>
+
+          <!-- Tool 3: AI Mock Interview Coach -->
+          <div class="card">
+            <div class="badge-row">
+              <span class="mod-num">Module 12</span>
+              <span class="mod-cat">Interview Prep</span>
+            </div>
+            <div class="mod-title">🎤 AI Mock Interview Coach</div>
+            <label>Interview Question</label>
+            <select id="interviewQuestion">
+              <option value="Explain how JWT authentication works and how you keep it secure.">Explain how JWT authentication works and how you keep it secure.</option>
+              <option value="Tell me about a challenging bug you fixed in a full-stack project.">Tell me about a challenging bug you fixed in a full-stack project.</option>
+              <option value="How would you design a scalable REST API for an e-learning platform?">How would you design a scalable REST API for an e-learning platform?</option>
+            </select>
+            <label>Your Answer</label>
+            <textarea id="interviewAnswer" placeholder="Write your answer here (try using Situation, Task, Action, Result)...">In my MERN project, I implemented JWT authentication with bcrypt password hashing, short-lived access tokens, and role-based middleware to protect admin and trainer routes.</textarea>
+            <div style="margin-top:14px;">
+              <button class="btn-primary" onclick="runInterviewCoach()">Evaluate My Answer</button>
+            </div>
+            <div id="interviewOutput" class="output-box hidden"></div>
+          </div>
+
+          <!-- Tool 4: AI Resume Bullet Enhancer -->
+          <div class="card">
+            <div class="badge-row">
+              <span class="mod-num">Module 10</span>
+              <span class="mod-cat">Resume Builder</span>
+            </div>
+            <div class="mod-title">📄 AI Resume Bullet Enhancer</div>
+            <label>Project / Experience Title</label>
+            <input id="resumeTitle" value="SkillSphere AI E-Learning Platform" />
+            <label>Rough Description</label>
+            <textarea id="resumeRaw">Made a website using React and Node.js where students can watch videos and take quizzes.</textarea>
+            <div style="margin-top:14px;">
+              <button class="btn-primary" onclick="runResumeEnhancer()">Upgrade for ATS Resume</button>
+            </div>
+            <div id="resumeOutput" class="output-box hidden"></div>
+          </div>
+        </div>
+
+        <!-- Tool 5: AI Career Chatbot -->
+        <div class="card" style="margin-top:20px;">
+          <div class="badge-row">
+            <span class="mod-num">Module 3 & 18</span>
+            <span class="mod-cat">AI Assistant</span>
+          </div>
+          <div class="mod-title" style="margin-bottom:10px;">💬 SkillSphere AI Mentor Chat</div>
+          <div class="chat-log" id="chatLog">
+            <div class="msg-ai">Hi! I'm SkillSphere AI Mentor. Ask me about MERN roadmaps, project ideas, coding interview prep, or resume tips!</div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <input id="chatInput" placeholder="Ask something... e.g., Suggest a capstone project for MERN + AI" onkeydown="if(event.key==='Enter') sendChat()" />
+            <button class="btn-primary" onclick="sendChat()" style="white-space:nowrap;">Send</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Role Portals -->
+      <section id="view-portal" class="hidden">
+        <div class="portal-header">
+          <div>
+            <span class="pill" id="portalBadge">Portal</span>
+            <h2 id="portalTitle" style="font-size:28px;font-weight:800;">Student Workspace</h2>
+            <p id="portalDesc" style="color:var(--muted);font-size:14px;margin-top:6px;"></p>
+          </div>
+          <button class="btn-secondary" onclick="switchView('landing')">← Back to Overview</button>
+        </div>
+        <h3 class="section-title" style="font-size:20px;">Available Modules in this Portal</h3>
+        <div class="grid-4" id="portalModulesGrid"></div>
+      </section>
+    </main>
+
+    <footer>
+      SkillSphere AI • Phase 1 Instant Preview + AI Studio (Full stack launcher: <code>start-skillsphere.bat</code>)
+    </footer>
+
+    <script>
+      const MODULES = [
+        { id: 1, title: "Authentication & User Management", cat: "Core", roles: ["student", "trainer", "recruiter", "admin"], api: "/api/auth", desc: "JWT auth, email verification, role-based access control, profile settings." },
+        { id: 2, title: "Student Dashboard", cat: "Core", roles: ["student"], api: "/api/dashboard/overview", desc: "Enrolled courses, learning hours, coding stats, quiz scores, upcoming interviews." },
+        { id: 3, title: "AI Career Guide", cat: "AI & Coding", roles: ["student"], api: "/api/ai/career-guide", desc: "Career recommendations, skill gap analysis, and AI career roadmap." },
+        { id: 4, title: "Skill Assessment", cat: "Learning", roles: ["student", "trainer"], api: "/api/assessments", desc: "Initial skill assessment, timed MCQs, programming tests, performance reports." },
+        { id: 5, title: "Personalized Learning Paths", cat: "Learning", roles: ["student", "trainer"], api: "/api/roadmaps", desc: "MERN, Python, Java, AI/ML, Data Science, Frontend & Backend roadmaps." },
+        { id: 6, title: "Video Course Management", cat: "Learning", roles: ["student", "trainer", "admin"], api: "/api/courses", desc: "Course catalog, video lessons, enrollment, bookmarks, notes, and reviews." },
+        { id: 7, title: "Coding Playground", cat: "AI & Coding", roles: ["student", "trainer"], api: "/api/coding/problems", desc: "Isolated sandbox editor for Python, Java, C, and JavaScript with test cases." },
+        { id: 8, title: "AI Code Review", cat: "AI & Coding", roles: ["student"], api: "/api/ai/code-review", desc: "Complexity analysis, readability suggestions, best practices, plain-language explanations." },
+        { id: 9, title: "Project Builder", cat: "Career", roles: ["student", "trainer"], api: "/api/projects", desc: "Guided real-world projects, checklists, GitHub repo linking, mentor feedback." },
+        { id: 10, title: "Resume Builder", cat: "Career", roles: ["student"], api: "/api/resumes", desc: "Multiple templates, completeness checker, AI wording tips, and PDF export." },
+        { id: 11, title: "Portfolio Builder", cat: "Career", roles: ["student"], api: "/api/portfolios", desc: "Public portfolio URL showcasing projects, certificates, GitHub & LinkedIn." },
+        { id: 12, title: "Interview Preparation", cat: "AI & Coding", roles: ["student"], api: "/api/interviews", desc: "Technical, HR & coding mock interviews with structured AI feedback." },
+        { id: 13, title: "Quiz & Assessment System", cat: "Learning", roles: ["student", "trainer"], api: "/api/quizzes", desc: "Topic-wise timed quizzes, instant scoring, explanations, leaderboards." },
+        { id: 14, title: "Progress Tracking & Analytics", cat: "Learning", roles: ["student", "trainer", "admin"], api: "/api/analytics", desc: "Daily activity streaks, weekly progress charts, learning time & goal tracking." },
+        { id: 15, title: "Certificates", cat: "Career", roles: ["student", "admin"], api: "/api/certificates", desc: "Course completion certificates with unique IDs and QR verification." },
+        { id: 16, title: "Job Portal", cat: "Career", roles: ["student", "recruiter", "admin"], api: "/api/jobs", desc: "Job listings, search filters, saved jobs, application tracking, recruiter review." },
+        { id: 17, title: "Internship Portal", cat: "Career", roles: ["student", "recruiter", "admin"], api: "/api/internships", desc: "Remote/onsite internships, duration & skill filters, application tracking." },
+        { id: 18, title: "Student Community", cat: "Community", roles: ["student", "trainer", "admin"], api: "/api/community/posts", desc: "Discussion forums, Q&A, study groups, upvotes, content moderation." },
+        { id: 19, title: "Notifications", cat: "Community", roles: ["student", "trainer", "recruiter", "admin"], api: "/api/notifications", desc: "Real-time Socket.IO alerts and email notifications across platform events." },
+        { id: 20, title: "Admin Panel", cat: "Admin", roles: ["admin"], api: "/api/admin", desc: "User, trainer, course, job, certificate, moderation, reports & audit logs." }
+      ];
+
+      const PORTAL_INFO = {
+        student: { title: "Student Workspace", desc: "Learn skills, practice in the coding playground, build projects, prepare for interviews, and apply to jobs." },
+        trainer: { title: "Trainer / Mentor Workspace", desc: "Create courses, publish lessons, evaluate student projects, and track cohort progress." },
+        recruiter: { title: "Recruiter Workspace", desc: "Publish job and internship openings, review applications, and browse student portfolios." },
+        admin: { title: "Admin Control Center", desc: "Manage users, verify certificates, moderate community content, and review audit logs." }
+      };
+
+      function renderCards(targetId, list) {
+        document.getElementById(targetId).innerHTML = list.map(m => `
+          <div class="card">
+            <div class="badge-row">
+              <span class="mod-num">Module ${m.id}</span>
+              <span class="mod-cat">${m.cat}</span>
+            </div>
+            <div class="mod-title">${m.title}</div>
+            <div class="mod-desc">${m.desc}</div>
+            <div class="mod-api">${m.api}</div>
+          </div>
+        `).join("");
+      }
+
+      function switchView(view) {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+        const landing = document.getElementById("view-landing");
+        const aiStudio = document.getElementById("view-ai-studio");
+        const portal = document.getElementById("view-portal");
+        landing.classList.add("hidden");
+        aiStudio.classList.add("hidden");
+        portal.classList.add("hidden");
+
+        if (view === "landing") {
+          landing.classList.remove("hidden");
+        } else if (view === "ai-studio") {
+          aiStudio.classList.remove("hidden");
+        } else {
+          portal.classList.remove("hidden");
+          const info = PORTAL_INFO[view];
+          document.getElementById("portalBadge").textContent = view.toUpperCase() + " PORTAL";
+          document.getElementById("portalTitle").textContent = info.title;
+          document.getElementById("portalDesc").textContent = info.desc;
+          renderCards("portalModulesGrid", MODULES.filter(m => m.roles.includes(view)));
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.getElementById("portalTabs").addEventListener("click", (e) => {
+        if (e.target.dataset.view) switchView(e.target.dataset.view);
+      });
+
+      renderCards("allModulesGrid", MODULES);
+
+      async function callGeminiIfKeyPresent(prompt) {
+        const key = document.getElementById("geminiKeyInput").value.trim();
+        if (!key) return null;
+        try {
+          const res = await fetch(
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + encodeURIComponent(key),
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+            }
+          );
+          if (!res.ok) return null;
+          const data = await res.json();
+          return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+        } catch {
+          return null;
+        }
+      }
+
+      async function runCareerGuide() {
+        const role = document.getElementById("careerRole").value;
+        const rawSkills = document.getElementById("careerSkills").value;
+        const out = document.getElementById("careerOutput");
+        out.classList.remove("hidden");
+        out.textContent = "Analyzing skill profile...";
+
+        const live = await callGeminiIfKeyPresent(
+          `Act as SkillSphere AI Career Guide. Target role: ${role}. Current skills: ${rawSkills}. Give matched skills, missing skill gaps, and a 4-week concise roadmap.`
+        );
+        if (live) { out.textContent = "✨ Gemini Live Response:\n\n" + live; return; }
+
+        const roleMap = {
+          "MERN Stack Developer": ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Node.js", "Express", "MongoDB", "Docker"],
+          "AI / ML Engineer": ["Python", "NumPy", "Pandas", "Scikit-Learn", "FastAPI", "PyTorch", "SQL", "Docker"],
+          "Data Scientist": ["Python", "SQL", "Statistics", "Pandas", "Data Visualization", "Machine Learning", "Git"],
+          "Java Full Stack Developer": ["Java", "Spring Boot", "SQL", "REST APIs", "React", "TypeScript", "Docker"]
+        };
+        const expected = roleMap[role] || [];
+        const userSet = new Set(rawSkills.split(",").map(s => s.trim().toLowerCase()).filter(Boolean));
+        const matched = expected.filter(s => userSet.has(s.toLowerCase()));
+        const gaps = expected.filter(s => !userSet.has(s.toLowerCase()));
+        const readiness = Math.round((matched.length / expected.length) * 100);
+
+        out.innerHTML =
+          `<strong>Readiness for ${role}: ${readiness}%</strong>\n\n` +
+          `<div><strong>Matched Skills:</strong><br/>` +
+          (matched.map(s => `<span class="chip chip-ok">✓ ${s}</span>`).join("") || "None yet") +
+          `</div><div style="margin-top:10px;"><strong>Skill Gaps to Learn Next:</strong><br/>` +
+          (gaps.map(s => `<span class="chip chip-gap">+ ${s}</span>`).join("") || "All core skills covered!") +
+          `</div><div style="margin-top:12px;color:#93c5fd;"><strong>Recommended Next Step:</strong> ${
+            gaps.length ? `Start with <b>${gaps[0]}</b> this week and build 1 mini-project using ${gaps.slice(0,2).join(" + ")}.` : "Build a capstone project and run a Mock Interview!"
+          }</div>`;
+      }
+
+      async function runCodeReview() {
+        const lang = document.getElementById("codeLang").value;
+        const code = document.getElementById("codeInput").value;
+        const out = document.getElementById("codeOutput");
+        out.classList.remove("hidden");
+        out.textContent = "Reviewing code safely...";
+
+        const live = await callGeminiIfKeyPresent(
+          `Review this ${lang} code in simple language for a student. Cover time complexity, bugs/security issues, and readability improvements:\n\n${code}`
+        );
+        if (live) { out.textContent = "✨ Gemini Live Review:\n\n" + live; return; }
+
+        const findings = [];
+        const lines = code.split("\n");
+        const nestedLoop = /(for|while)\s*\(.*\)\s*\{[\s\S]*?(for|while)\s*\(/m.test(code);
+        if (nestedLoop) findings.push("• Time Complexity Warning: Nested loop detected (likely O(n²)). Consider using a HashSet/Map to optimize to O(n).");
+        if (/eval\(|innerHTML|exec\(/.test(code)) findings.push("• Security Warning: Avoid eval()/exec()/unsafe innerHTML to prevent code injection or XSS.");
+        if (/TODO|FIXME/i.test(code)) findings.push("• Cleanup: Unresolved TODO/FIXME comment found.");
+        if (/console\.log|print\(/.test(code)) findings.push("• Production Tip: Replace debug print/console.log statements with proper return values or structured logging.");
+        if (lines.length > 40) findings.push("• Modularity: Function/file is getting long — split into smaller single-purpose helpers.");
+        if (!findings.length) findings.push("• Structure looks clean! Add boundary tests (empty input, null/negative values).");
+
+        out.textContent =
+          `AI Code Review (${lang} • ${lines.length} lines)\n\n` +
+          findings.join("\n") +
+          `\n\nReadability Tip: Use descriptive variable names and handle edge cases early with guard clauses.`;
+      }
+
+      async function runInterviewCoach() {
+        const q = document.getElementById("interviewQuestion").value;
+        const ans = document.getElementById("interviewAnswer").value.trim();
+        const out = document.getElementById("interviewOutput");
+        out.classList.remove("hidden");
+        out.textContent = "Evaluating answer...";
+
+        const live = await callGeminiIfKeyPresent(
+          `Evaluate this candidate interview answer on a 1-10 scale with strengths and improvements.\nQuestion: ${q}\nAnswer: ${ans}`
+        );
+        if (live) { out.textContent = "✨ Gemini Live Feedback:\n\n" + live; return; }
+
+        const words = ans ? ans.split(/\s+/).length : 0;
+        const hasTech = /(jwt|bcrypt|database|mongodb|api|index|cache|redis|scale|role|middleware|token)/i.test(ans);
+        const hasImpact = /(improved|reduced|implemented|built|designed|faster|secure|%|result)/i.test(ans);
+        let score = 4 + (words >= 20 ? 2 : 0) + (hasTech ? 2 : 0) + (hasImpact ? 2 : 0);
+        score = Math.min(10, score);
+
+        out.textContent =
+          `Score: ${score}/10 (${words} words)\n\n` +
+          `Strengths:\n` +
+          `- ${hasTech ? "Good use of concrete technical concepts." : "Clear starting thought."}\n` +
+          `- ${hasImpact ? "Strong action-oriented phrasing." : "Consider adding measurable outcomes."}\n\n` +
+          `How to Improve (STAR Tip):\n` +
+          `${words < 25 ? "• Expand your answer to 40–70 words with a real project example.\n" : ""}` +
+          `• Mention trade-offs (e.g., token expiration, refresh rotation, or latency/security balance).`;
+      }
+
+      async function runResumeEnhancer() {
+        const title = document.getElementById("resumeTitle").value;
+        const raw = document.getElementById("resumeRaw").value.trim();
+        const out = document.getElementById("resumeOutput");
+        out.classList.remove("hidden");
+        out.textContent = "Polishing resume bullet...";
+
+        const live = await callGeminiIfKeyPresent(
+          `Rewrite this student resume description into 3 strong ATS-friendly bullet points with action verbs and measurable placeholders.\nProject: ${title}\nRaw text: ${raw}`
+        );
+        if (live) { out.textContent = "✨ Gemini ATS Bullets:\n\n" + live; return; }
+
+        out.textContent =
+          `ATS-Optimized Bullets for "${title}":\n\n` +
+          `• Architected and deployed ${title} using React, TypeScript, Node.js, and MongoDB, delivering seamless video learning and automated quiz workflows.\n` +
+          `• Implemented JWT role-based authentication and RESTful API validation, reducing unauthorized access risks and improving API reliability.\n` +
+          `• Built responsive Dark-mode UI dashboards and interactive assessments, supporting real-time progress tracking across 20 modular features.`;
+      }
+
+      async function sendChat() {
+        const input = document.getElementById("chatInput");
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = "";
+
+        const log = document.getElementById("chatLog");
+        log.innerHTML += `<div class="msg-user"></div>`;
+        log.lastElementChild.textContent = text;
+
+        const live = await callGeminiIfKeyPresent(
+          `You are SkillSphere AI Mentor helping a student in Telugu/English context. Keep reply practical and concise:\n${text}`
+        );
+
+        let reply = live;
+        if (!reply) {
+          const lower = text.toLowerCase();
+          if (lower.includes("project") || lower.includes("mern")) {
+            reply = "Great MERN + AI project ideas:\n1) Smart Resume + Skill Gap Matcher\n2) AI Mock Interview Portal with score history\n3) Real-time Study Group & Code Review Hub (like SkillSphere AI!).";
+          } else if (lower.includes("interview")) {
+            reply = "For interviews: practice 2 DSA problems daily (arrays/hashmaps/trees), revise REST + JWT + MongoDB indexing, and explain 2 projects using STAR (Situation, Task, Action, Result).";
+          } else if (lower.includes("resume")) {
+            reply = "Keep your resume to 1 page, use strong action verbs (Architected, Built, Optimized), link live GitHub repos, and quantify impact (e.g., latency reduced by 30%).";
+          } else {
+            reply = "Start with your target role in the AI Career Guide above, practice daily in the Coding Playground, and build 2–3 deployed GitHub projects to stand out for internships and jobs!";
+          }
+        }
+
+        log.innerHTML += `<div class="msg-ai"></div>`;
+        log.lastElementChild.textContent = reply;
+        log.scrollTop = log.scrollHeight;
+      }
+    </script>
+  </body>
+</html>
