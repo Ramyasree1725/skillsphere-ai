@@ -9,19 +9,48 @@ import { AiCareerGuidePage } from "@/pages/student/AiCareerGuidePage";
 import { AiCodeReviewPage } from "@/pages/student/AiCodeReviewPage";
 import { AiInterviewPage } from "@/pages/student/AiInterviewPage";
 import { AiResumePage } from "@/pages/student/AiResumePage";
+import { AnalyticsPage } from "@/pages/student/AnalyticsPage";
+import { AssessmentsPage } from "@/pages/student/AssessmentsPage";
+import { CertificatesPage } from "@/pages/student/CertificatesPage";
+import { CodingPlaygroundPage } from "@/pages/student/CodingPlaygroundPage";
+import { CommunityPage } from "@/pages/student/CommunityPage";
 import { CoursesPage } from "@/pages/student/CoursesPage";
+import { InternshipsPage } from "@/pages/student/InternshipsPage";
+import { JobsPage } from "@/pages/student/JobsPage";
+import { NotificationsPage } from "@/pages/student/NotificationsPage";
+import { PortfolioPage } from "@/pages/student/PortfolioPage";
+import { ProfileSettingsPage } from "@/pages/student/ProfileSettingsPage";
+import { ProjectsPage } from "@/pages/student/ProjectsPage";
+import { QuizzesPage } from "@/pages/student/QuizzesPage";
 import { RoadmapsPage } from "@/pages/student/RoadmapsPage";
 import { RoleDashboardPage } from "@/pages/dashboards/RoleDashboardPage";
+import { TrainerCoursesPage } from "@/pages/trainer/TrainerCoursesPage";
+import { TrainerEvaluationsPage } from "@/pages/trainer/TrainerEvaluationsPage";
+import { RecruiterJobsPage } from "@/pages/recruiter/RecruiterJobsPage";
+import { RecruiterApplicantsPage } from "@/pages/recruiter/RecruiterApplicantsPage";
+import { AdminPanelPage } from "@/pages/admin/AdminPanelPage";
 import { SKILLSPHERE_MODULES } from "@/modules/moduleRegistry";
 
 const CUSTOM_STUDENT_PAGES: Record<string, JSX.Element> = {
+  "/student/profile": <ProfileSettingsPage />,
   "/student/dashboard": <RoleDashboardPage role="student" />,
+  "/student/career-guide": <AiCareerGuidePage />,
+  "/student/assessments": <AssessmentsPage />,
   "/student/roadmaps": <RoadmapsPage />,
   "/student/courses": <CoursesPage />,
-  "/student/career-guide": <AiCareerGuidePage />,
+  "/student/playground": <CodingPlaygroundPage />,
   "/student/code-review": <AiCodeReviewPage />,
-  "/student/interviews": <AiInterviewPage />,
+  "/student/projects": <ProjectsPage />,
   "/student/resume": <AiResumePage />,
+  "/student/portfolio": <PortfolioPage />,
+  "/student/interviews": <AiInterviewPage />,
+  "/student/quizzes": <QuizzesPage />,
+  "/student/analytics": <AnalyticsPage />,
+  "/student/certificates": <CertificatesPage />,
+  "/student/jobs": <JobsPage />,
+  "/student/internships": <InternshipsPage />,
+  "/student/community": <CommunityPage />,
+  "/student/notifications": <NotificationsPage />,
 };
 
 export function AppRoutes() {
@@ -37,7 +66,7 @@ export function AppRoutes() {
         <Route path="/register" element={<RegisterPage />} />
       </Route>
 
-      {/* Student Portal (covers student-facing modules) */}
+      {/* Student Portal */}
       <Route path="/student" element={<DashboardLayout role="student" />}>
         <Route index element={<Navigate to="/student/dashboard" replace />} />
         {studentModules.map((mod) => (
@@ -62,172 +91,31 @@ export function AppRoutes() {
       {/* Trainer Portal */}
       <Route path="/trainer" element={<DashboardLayout role="trainer" />}>
         <Route index element={<Navigate to="/trainer/dashboard" replace />} />
-        <Route
-          path="dashboard"
-          element={<RoleDashboardPage role="trainer" />}
-        />
-        <Route
-          path="courses"
-          element={
-            <ModulePlaceholderPage
-              title="Trainer Course Management"
-              description="Create, update, and publish structured video courses."
-              moduleNumber={6}
-              apiEndpoint="/api/courses"
-              phase={3}
-            />
-          }
-        />
-        <Route
-          path="lessons"
-          element={
-            <ModulePlaceholderPage
-              title="Lesson Management"
-              description="Upload lessons, organize modules, and attach coding exercises."
-              moduleNumber={6}
-              apiEndpoint="/api/courses"
-              phase={3}
-            />
-          }
-        />
-        <Route
-          path="assignments"
-          element={
-            <ModulePlaceholderPage
-              title="Assignment & Project Evaluation"
-              description="Review student project submissions and publish mentor feedback."
-              moduleNumber={9}
-              apiEndpoint="/api/projects"
-              phase={6}
-            />
-          }
-        />
-        <Route
-          path="progress"
-          element={
-            <ModulePlaceholderPage
-              title="Student Progress Analytics"
-              description="Monitor cohort quiz scores, coding streaks, and roadmap completion."
-              moduleNumber={14}
-              apiEndpoint="/api/analytics"
-              phase={9}
-            />
-          }
-        />
+        <Route path="dashboard" element={<RoleDashboardPage role="trainer" />} />
+        <Route path="courses" element={<TrainerCoursesPage />} />
+        <Route path="lessons" element={<TrainerCoursesPage />} />
+        <Route path="assignments" element={<TrainerEvaluationsPage />} />
+        <Route path="progress" element={<AnalyticsPage />} />
       </Route>
 
       {/* Recruiter Portal */}
       <Route path="/recruiter" element={<DashboardLayout role="recruiter" />}>
         <Route index element={<Navigate to="/recruiter/dashboard" replace />} />
-        <Route
-          path="dashboard"
-          element={<RoleDashboardPage role="recruiter" />}
-        />
-        <Route
-          path="jobs/new"
-          element={
-            <ModulePlaceholderPage
-              title="Create Job Listing"
-              description="Publish full-time roles with required skills and eligibility criteria."
-              moduleNumber={16}
-              apiEndpoint="/api/jobs"
-              phase={7}
-            />
-          }
-        />
-        <Route
-          path="internships/new"
-          element={
-            <ModulePlaceholderPage
-              title="Create Internship Listing"
-              description="Post remote or onsite internships with duration and stipend details."
-              moduleNumber={17}
-              apiEndpoint="/api/internships"
-              phase={7}
-            />
-          }
-        />
-        <Route
-          path="applications"
-          element={
-            <ModulePlaceholderPage
-              title="Application Tracking"
-              description="Review incoming applications and update candidate interview stages."
-              moduleNumber={16}
-              apiEndpoint="/api/jobs"
-              phase={7}
-            />
-          }
-        />
-        <Route
-          path="candidates"
-          element={
-            <ModulePlaceholderPage
-              title="Candidate Profiles & Portfolios"
-              description="Inspect verified SkillSphere AI portfolios, GitHub links, and resumes."
-              moduleNumber={11}
-              apiEndpoint="/api/portfolios"
-              phase={7}
-            />
-          }
-        />
+        <Route path="dashboard" element={<RoleDashboardPage role="recruiter" />} />
+        <Route path="jobs/new" element={<RecruiterJobsPage />} />
+        <Route path="internships/new" element={<RecruiterJobsPage />} />
+        <Route path="applications" element={<RecruiterApplicantsPage />} />
+        <Route path="candidates" element={<RecruiterApplicantsPage />} />
       </Route>
 
       {/* Admin Portal */}
       <Route path="/admin" element={<DashboardLayout role="admin" />}>
         <Route index element={<Navigate to="/admin/dashboard" replace />} />
-        <Route
-          path="dashboard"
-          element={<RoleDashboardPage role="admin" />}
-        />
-        <Route
-          path="users"
-          element={
-            <ModulePlaceholderPage
-              title="User & Trainer Management"
-              description="Approve trainers, manage role permissions, and inspect account status."
-              moduleNumber={20}
-              apiEndpoint="/api/admin"
-              phase={9}
-            />
-          }
-        />
-        <Route
-          path="courses"
-          element={
-            <ModulePlaceholderPage
-              title="Course & Certificate Verification"
-              description="Review published courses and verify platform certificate records."
-              moduleNumber={15}
-              apiEndpoint="/api/certificates"
-              phase={9}
-            />
-          }
-        />
-        <Route
-          path="jobs"
-          element={
-            <ModulePlaceholderPage
-              title="Job & Internship Moderation"
-              description="Audit recruiter listings and enforce platform quality policies."
-              moduleNumber={16}
-              apiEndpoint="/api/jobs"
-              phase={9}
-            />
-          }
-        />
-        <Route
-          path="reports"
-          element={
-            <ModulePlaceholderPage
-              title="Reports, Moderation & Audit Logs"
-              description="Handle community reports and inspect immutable administrative audit trails."
-              moduleNumber={20}
-              apiEndpoint="/api/admin"
-              phase={9}
-            />
-          }
-        />
+        <Route path="dashboard" element={<RoleDashboardPage role="admin" />} />
+        <Route path="users" element={<AdminPanelPage />} />
+        <Route path="courses" element={<TrainerCoursesPage />} />
+        <Route path="jobs" element={<JobsPage />} />
+        <Route path="reports" element={<AdminPanelPage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
