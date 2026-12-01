@@ -9,11 +9,15 @@ import { AiCareerGuidePage } from "@/pages/student/AiCareerGuidePage";
 import { AiCodeReviewPage } from "@/pages/student/AiCodeReviewPage";
 import { AiInterviewPage } from "@/pages/student/AiInterviewPage";
 import { AiResumePage } from "@/pages/student/AiResumePage";
+import { CoursesPage } from "@/pages/student/CoursesPage";
+import { RoadmapsPage } from "@/pages/student/RoadmapsPage";
 import { RoleDashboardPage } from "@/pages/dashboards/RoleDashboardPage";
 import { SKILLSPHERE_MODULES } from "@/modules/moduleRegistry";
 
 const CUSTOM_STUDENT_PAGES: Record<string, JSX.Element> = {
   "/student/dashboard": <RoleDashboardPage role="student" />,
+  "/student/roadmaps": <RoadmapsPage />,
+  "/student/courses": <CoursesPage />,
   "/student/career-guide": <AiCareerGuidePage />,
   "/student/code-review": <AiCodeReviewPage />,
   "/student/interviews": <AiInterviewPage />,
