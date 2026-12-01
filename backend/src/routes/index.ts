@@ -4,7 +4,9 @@ import { env } from "../config/env.js";
 import { BACKEND_MODULES, BackendModuleSpec } from "../modules/moduleRegistry.js";
 import { aiRouter } from "./aiRoutes.js";
 import { authRouter } from "./authRoutes.js";
+import { courseRouter } from "./courseRoutes.js";
 import { dashboardRouter } from "./dashboardRoutes.js";
+import { roadmapRouter } from "./roadmapRoutes.js";
 import { userRouter } from "./userRoutes.js";
 
 function createModuleFoundationRouter(spec: BackendModuleSpec): Router {
@@ -60,6 +62,8 @@ apiRouter.get("/modules", (_req, res) => {
 apiRouter.use("/auth", authRouter);
 apiRouter.use("/users", userRouter);
 apiRouter.use("/dashboard", dashboardRouter);
+apiRouter.use("/courses", courseRouter);
+apiRouter.use("/roadmaps", roadmapRouter);
 apiRouter.use("/ai", aiRouter);
 
 for (const mod of BACKEND_MODULES) {
