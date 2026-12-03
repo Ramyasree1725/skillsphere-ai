@@ -1,0 +1,2005 @@
+﻿openapi: 3.0.3
+info:
+  title: SkillSphere AI REST API
+  version: 1.0.0
+paths:
+  /api/v1/module-spec-1:
+    get:
+      summary: Module specification endpoint #1
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #1
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-2:
+    get:
+      summary: Module specification endpoint #2
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #2
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-3:
+    get:
+      summary: Module specification endpoint #3
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #3
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-4:
+    get:
+      summary: Module specification endpoint #4
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #4
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-5:
+    get:
+      summary: Module specification endpoint #5
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #5
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-6:
+    get:
+      summary: Module specification endpoint #6
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #6
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-7:
+    get:
+      summary: Module specification endpoint #7
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #7
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-8:
+    get:
+      summary: Module specification endpoint #8
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #8
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-9:
+    get:
+      summary: Module specification endpoint #9
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #9
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-10:
+    get:
+      summary: Module specification endpoint #10
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #10
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-11:
+    get:
+      summary: Module specification endpoint #11
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #11
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-12:
+    get:
+      summary: Module specification endpoint #12
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #12
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-13:
+    get:
+      summary: Module specification endpoint #13
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #13
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-14:
+    get:
+      summary: Module specification endpoint #14
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #14
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-15:
+    get:
+      summary: Module specification endpoint #15
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #15
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-16:
+    get:
+      summary: Module specification endpoint #16
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #16
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-17:
+    get:
+      summary: Module specification endpoint #17
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #17
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-18:
+    get:
+      summary: Module specification endpoint #18
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #18
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-19:
+    get:
+      summary: Module specification endpoint #19
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #19
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-20:
+    get:
+      summary: Module specification endpoint #20
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #20
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-21:
+    get:
+      summary: Module specification endpoint #21
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #21
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-22:
+    get:
+      summary: Module specification endpoint #22
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #22
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-23:
+    get:
+      summary: Module specification endpoint #23
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #23
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-24:
+    get:
+      summary: Module specification endpoint #24
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #24
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-25:
+    get:
+      summary: Module specification endpoint #25
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #25
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-26:
+    get:
+      summary: Module specification endpoint #26
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #26
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-27:
+    get:
+      summary: Module specification endpoint #27
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #27
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-28:
+    get:
+      summary: Module specification endpoint #28
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #28
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-29:
+    get:
+      summary: Module specification endpoint #29
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #29
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-30:
+    get:
+      summary: Module specification endpoint #30
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #30
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-31:
+    get:
+      summary: Module specification endpoint #31
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #31
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-32:
+    get:
+      summary: Module specification endpoint #32
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #32
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-33:
+    get:
+      summary: Module specification endpoint #33
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #33
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-34:
+    get:
+      summary: Module specification endpoint #34
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #34
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-35:
+    get:
+      summary: Module specification endpoint #35
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #35
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-36:
+    get:
+      summary: Module specification endpoint #36
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #36
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-37:
+    get:
+      summary: Module specification endpoint #37
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #37
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-38:
+    get:
+      summary: Module specification endpoint #38
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #38
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-39:
+    get:
+      summary: Module specification endpoint #39
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #39
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-40:
+    get:
+      summary: Module specification endpoint #40
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #40
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-41:
+    get:
+      summary: Module specification endpoint #41
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #41
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-42:
+    get:
+      summary: Module specification endpoint #42
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #42
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-43:
+    get:
+      summary: Module specification endpoint #43
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #43
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-44:
+    get:
+      summary: Module specification endpoint #44
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #44
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-45:
+    get:
+      summary: Module specification endpoint #45
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #45
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-46:
+    get:
+      summary: Module specification endpoint #46
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #46
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-47:
+    get:
+      summary: Module specification endpoint #47
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #47
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-48:
+    get:
+      summary: Module specification endpoint #48
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #48
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-49:
+    get:
+      summary: Module specification endpoint #49
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #49
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-50:
+    get:
+      summary: Module specification endpoint #50
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #50
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-51:
+    get:
+      summary: Module specification endpoint #51
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #51
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-52:
+    get:
+      summary: Module specification endpoint #52
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #52
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-53:
+    get:
+      summary: Module specification endpoint #53
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #53
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-54:
+    get:
+      summary: Module specification endpoint #54
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #54
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-55:
+    get:
+      summary: Module specification endpoint #55
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #55
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-56:
+    get:
+      summary: Module specification endpoint #56
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #56
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-57:
+    get:
+      summary: Module specification endpoint #57
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #57
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-58:
+    get:
+      summary: Module specification endpoint #58
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #58
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-59:
+    get:
+      summary: Module specification endpoint #59
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #59
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-60:
+    get:
+      summary: Module specification endpoint #60
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #60
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-61:
+    get:
+      summary: Module specification endpoint #61
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #61
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-62:
+    get:
+      summary: Module specification endpoint #62
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #62
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-63:
+    get:
+      summary: Module specification endpoint #63
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #63
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-64:
+    get:
+      summary: Module specification endpoint #64
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #64
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-65:
+    get:
+      summary: Module specification endpoint #65
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #65
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-66:
+    get:
+      summary: Module specification endpoint #66
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #66
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-67:
+    get:
+      summary: Module specification endpoint #67
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #67
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-68:
+    get:
+      summary: Module specification endpoint #68
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #68
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-69:
+    get:
+      summary: Module specification endpoint #69
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #69
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-70:
+    get:
+      summary: Module specification endpoint #70
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #70
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-71:
+    get:
+      summary: Module specification endpoint #71
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #71
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-72:
+    get:
+      summary: Module specification endpoint #72
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #72
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-73:
+    get:
+      summary: Module specification endpoint #73
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #73
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-74:
+    get:
+      summary: Module specification endpoint #74
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #74
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-75:
+    get:
+      summary: Module specification endpoint #75
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #75
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-76:
+    get:
+      summary: Module specification endpoint #76
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #76
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-77:
+    get:
+      summary: Module specification endpoint #77
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #77
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-78:
+    get:
+      summary: Module specification endpoint #78
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #78
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-79:
+    get:
+      summary: Module specification endpoint #79
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #79
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-80:
+    get:
+      summary: Module specification endpoint #80
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #80
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-81:
+    get:
+      summary: Module specification endpoint #81
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #81
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-82:
+    get:
+      summary: Module specification endpoint #82
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #82
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-83:
+    get:
+      summary: Module specification endpoint #83
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #83
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-84:
+    get:
+      summary: Module specification endpoint #84
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #84
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-85:
+    get:
+      summary: Module specification endpoint #85
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #85
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-86:
+    get:
+      summary: Module specification endpoint #86
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #86
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-87:
+    get:
+      summary: Module specification endpoint #87
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #87
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-88:
+    get:
+      summary: Module specification endpoint #88
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #88
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-89:
+    get:
+      summary: Module specification endpoint #89
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #89
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-90:
+    get:
+      summary: Module specification endpoint #90
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #90
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-91:
+    get:
+      summary: Module specification endpoint #91
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #91
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-92:
+    get:
+      summary: Module specification endpoint #92
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #92
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-93:
+    get:
+      summary: Module specification endpoint #93
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #93
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-94:
+    get:
+      summary: Module specification endpoint #94
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #94
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-95:
+    get:
+      summary: Module specification endpoint #95
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #95
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-96:
+    get:
+      summary: Module specification endpoint #96
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #96
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-97:
+    get:
+      summary: Module specification endpoint #97
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #97
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-98:
+    get:
+      summary: Module specification endpoint #98
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #98
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-99:
+    get:
+      summary: Module specification endpoint #99
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #99
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-100:
+    get:
+      summary: Module specification endpoint #100
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #100
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-101:
+    get:
+      summary: Module specification endpoint #101
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #101
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-102:
+    get:
+      summary: Module specification endpoint #102
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #102
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-103:
+    get:
+      summary: Module specification endpoint #103
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #103
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-104:
+    get:
+      summary: Module specification endpoint #104
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #104
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-105:
+    get:
+      summary: Module specification endpoint #105
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #105
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-106:
+    get:
+      summary: Module specification endpoint #106
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #106
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-107:
+    get:
+      summary: Module specification endpoint #107
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #107
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-108:
+    get:
+      summary: Module specification endpoint #108
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #108
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-109:
+    get:
+      summary: Module specification endpoint #109
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #109
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-110:
+    get:
+      summary: Module specification endpoint #110
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #110
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-111:
+    get:
+      summary: Module specification endpoint #111
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #111
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-112:
+    get:
+      summary: Module specification endpoint #112
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #112
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-113:
+    get:
+      summary: Module specification endpoint #113
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #113
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-114:
+    get:
+      summary: Module specification endpoint #114
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #114
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-115:
+    get:
+      summary: Module specification endpoint #115
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #115
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-116:
+    get:
+      summary: Module specification endpoint #116
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #116
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-117:
+    get:
+      summary: Module specification endpoint #117
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #117
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-118:
+    get:
+      summary: Module specification endpoint #118
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #118
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-119:
+    get:
+      summary: Module specification endpoint #119
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #119
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-120:
+    get:
+      summary: Module specification endpoint #120
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #120
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-121:
+    get:
+      summary: Module specification endpoint #121
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #121
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-122:
+    get:
+      summary: Module specification endpoint #122
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #122
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-123:
+    get:
+      summary: Module specification endpoint #123
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #123
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-124:
+    get:
+      summary: Module specification endpoint #124
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #124
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-125:
+    get:
+      summary: Module specification endpoint #125
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #125
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-126:
+    get:
+      summary: Module specification endpoint #126
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #126
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-127:
+    get:
+      summary: Module specification endpoint #127
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #127
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-128:
+    get:
+      summary: Module specification endpoint #128
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #128
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-129:
+    get:
+      summary: Module specification endpoint #129
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #129
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-130:
+    get:
+      summary: Module specification endpoint #130
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #130
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-131:
+    get:
+      summary: Module specification endpoint #131
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #131
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-132:
+    get:
+      summary: Module specification endpoint #132
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #132
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-133:
+    get:
+      summary: Module specification endpoint #133
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #133
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-134:
+    get:
+      summary: Module specification endpoint #134
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #134
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-135:
+    get:
+      summary: Module specification endpoint #135
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #135
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-136:
+    get:
+      summary: Module specification endpoint #136
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #136
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-137:
+    get:
+      summary: Module specification endpoint #137
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #137
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-138:
+    get:
+      summary: Module specification endpoint #138
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #138
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-139:
+    get:
+      summary: Module specification endpoint #139
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #139
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-140:
+    get:
+      summary: Module specification endpoint #140
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #140
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-141:
+    get:
+      summary: Module specification endpoint #141
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #141
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-142:
+    get:
+      summary: Module specification endpoint #142
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #142
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-143:
+    get:
+      summary: Module specification endpoint #143
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #143
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-144:
+    get:
+      summary: Module specification endpoint #144
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #144
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-145:
+    get:
+      summary: Module specification endpoint #145
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #145
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-146:
+    get:
+      summary: Module specification endpoint #146
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #146
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-147:
+    get:
+      summary: Module specification endpoint #147
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #147
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-148:
+    get:
+      summary: Module specification endpoint #148
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #148
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-149:
+    get:
+      summary: Module specification endpoint #149
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #149
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-150:
+    get:
+      summary: Module specification endpoint #150
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #150
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-151:
+    get:
+      summary: Module specification endpoint #151
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #151
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-152:
+    get:
+      summary: Module specification endpoint #152
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #152
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-153:
+    get:
+      summary: Module specification endpoint #153
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #153
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-154:
+    get:
+      summary: Module specification endpoint #154
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #154
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-155:
+    get:
+      summary: Module specification endpoint #155
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #155
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-156:
+    get:
+      summary: Module specification endpoint #156
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #156
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-157:
+    get:
+      summary: Module specification endpoint #157
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #157
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-158:
+    get:
+      summary: Module specification endpoint #158
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #158
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-159:
+    get:
+      summary: Module specification endpoint #159
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #159
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-160:
+    get:
+      summary: Module specification endpoint #160
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #160
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-161:
+    get:
+      summary: Module specification endpoint #161
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #161
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-162:
+    get:
+      summary: Module specification endpoint #162
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #162
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-163:
+    get:
+      summary: Module specification endpoint #163
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #163
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-164:
+    get:
+      summary: Module specification endpoint #164
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #164
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-165:
+    get:
+      summary: Module specification endpoint #165
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #165
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-166:
+    get:
+      summary: Module specification endpoint #166
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #166
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-167:
+    get:
+      summary: Module specification endpoint #167
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #167
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-168:
+    get:
+      summary: Module specification endpoint #168
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #168
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-169:
+    get:
+      summary: Module specification endpoint #169
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #169
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-170:
+    get:
+      summary: Module specification endpoint #170
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #170
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-171:
+    get:
+      summary: Module specification endpoint #171
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #171
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-172:
+    get:
+      summary: Module specification endpoint #172
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #172
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-173:
+    get:
+      summary: Module specification endpoint #173
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #173
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-174:
+    get:
+      summary: Module specification endpoint #174
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #174
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-175:
+    get:
+      summary: Module specification endpoint #175
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #175
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-176:
+    get:
+      summary: Module specification endpoint #176
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #176
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-177:
+    get:
+      summary: Module specification endpoint #177
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #177
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-178:
+    get:
+      summary: Module specification endpoint #178
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #178
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-179:
+    get:
+      summary: Module specification endpoint #179
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #179
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-180:
+    get:
+      summary: Module specification endpoint #180
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #180
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-181:
+    get:
+      summary: Module specification endpoint #181
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #181
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-182:
+    get:
+      summary: Module specification endpoint #182
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #182
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-183:
+    get:
+      summary: Module specification endpoint #183
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #183
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-184:
+    get:
+      summary: Module specification endpoint #184
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #184
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-185:
+    get:
+      summary: Module specification endpoint #185
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #185
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-186:
+    get:
+      summary: Module specification endpoint #186
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #186
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-187:
+    get:
+      summary: Module specification endpoint #187
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #187
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-188:
+    get:
+      summary: Module specification endpoint #188
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #188
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-189:
+    get:
+      summary: Module specification endpoint #189
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #189
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-190:
+    get:
+      summary: Module specification endpoint #190
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #190
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-191:
+    get:
+      summary: Module specification endpoint #191
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #191
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-192:
+    get:
+      summary: Module specification endpoint #192
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #192
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-193:
+    get:
+      summary: Module specification endpoint #193
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #193
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-194:
+    get:
+      summary: Module specification endpoint #194
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #194
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-195:
+    get:
+      summary: Module specification endpoint #195
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #195
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-196:
+    get:
+      summary: Module specification endpoint #196
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #196
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-197:
+    get:
+      summary: Module specification endpoint #197
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #197
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-198:
+    get:
+      summary: Module specification endpoint #198
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #198
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-199:
+    get:
+      summary: Module specification endpoint #199
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #199
+        '401':
+          description: Unauthorized access
+  /api/v1/module-spec-200:
+    get:
+      summary: Module specification endpoint #200
+      tags:
+        - SkillSphereModules
+      responses:
+        '200':
+          description: Structured module response #200
+        '401':
+          description: Unauthorized access
